@@ -1,79 +1,43 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Richiesta Assistenza / Help Desk</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #ffffff;
-      color: #000000;
-      margin: 0;
-      padding: 0;
-    }
-    header {
-      background-color: #ffffff;
-      padding: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 4px solid #f1c40f;
-    }
-    header img {
-      max-height: 60px;
-    }
-    .container {
-      max-width: 600px;
-      margin: 30px auto;
-      padding: 20px;
-      border: 2px solid #f1c40f;
-      background-color: #f0f0f0;
-      border-radius: 5px;
-    }
-    .form-group {
-      margin-bottom: 15px;
-    }
-    label {
-      display: block;
-      font-weight: bold;
-      margin-bottom: 5px;
-      color: #000000;
-    }
-    input[type="text"], input[type="email"], textarea, select {
-      width: 100%;
-      padding: 8px;
-      border: 1px solid #d3d3d3;
-      border-radius: 4px;
-      background-color: #f9f9f9;
-    }
-    input[type="email"]:invalid {
-      border-color: red;
-    }
-    textarea {
-      resize: vertical;
-    }
-    button {
-      background-color: #f1c40f;
-      color: #000000;
-      padding: 10px 20px;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    button:hover {
-      background-color: #d4ac0d;
-    }
-    h2 {
-      color: #f1c40f;
-      text-align: center;
-    }
-    .hidden {
-      display: none;
-    }
-  </style>
-  <script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Richiesta Assistenza / Help Desk</title>
+<style>
+:root{--yellow:#f5d20a;--ink:#191919;--muted:#5c626b;--line:#dce0e4;--bg:#f2f3f4;--white:#fff;--radius:16px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
+.shell{max-width:1232px;margin:auto;padding-inline:28px}
+.brandbar{background:#fff;border-bottom:1px solid #e5e5e5}
+.brandbar .shell{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brandbar img{display:block;width:164px;max-width:45vw;height:45px;object-fit:contain;object-position:left center}
+.brand-label{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);text-align:right}
+.hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-bottom:4px solid var(--yellow)}
+.hero::after{content:'';position:absolute;right:8%;top:-35%;height:175%;width:76px;background:var(--yellow);transform:skewX(-24deg);pointer-events:none}
+.hero .shell{position:relative;z-index:1;padding-block:34px 38px;padding-right:160px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.15em;color:var(--yellow);text-transform:uppercase}
+.eyebrow::before{content:'';width:24px;height:3px;background:var(--yellow)}
+h1{font-size:clamp(32px,4vw,50px);line-height:1.08;letter-spacing:-.045em;margin:13px 0 8px}
+.hero-sub{font-size:15px;color:#e3e3e3;margin:0;max-width:680px}.hero-en{display:block;font-size:13px;color:#bdbdbd;margin-top:5px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:30px;padding-block:30px 48px;align-items:start}
+.sidebar{position:sticky;top:20px}.side-title{font-size:11px;letter-spacing:.13em;font-weight:800;color:var(--muted);margin:5px 0 13px;text-transform:uppercase}
+.sidebar nav{display:grid;gap:5px}.sidebar a{display:flex;align-items:center;gap:11px;padding:13px 10px;color:#333;text-decoration:none;border-radius:9px;font-size:14px;font-weight:700;min-height:48px}.sidebar a:hover,.sidebar a:focus-visible{background:#fff;box-shadow:inset 3px 0 var(--yellow)}.nav-num{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.nav-en{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.side-note{border-top:1px solid var(--line);margin-top:24px;padding:18px 10px;color:var(--muted);font-size:13px}.side-note strong{display:block;color:var(--ink);margin-bottom:5px}.side-note p{margin:0 0 8px}
+.form-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin:0 0 12px}.required-mark{color:#8a6400;font-weight:800}
+#ticketForm{display:grid;gap:18px;margin:0}.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 8px #19191905;scroll-margin-top:16px}.panel:first-child{border-top:3px solid var(--yellow)}
+.panel-head{display:flex;align-items:flex-start;gap:14px;padding:22px 26px;border-bottom:1px solid #eceef0}.section-number{display:grid;place-items:center;flex:0 0 40px;height:40px;background:var(--yellow);color:#191919;border-radius:11px;font-size:14px;font-weight:800;letter-spacing:.03em}.panel h2{font-size:20px;line-height:1.25;margin:0;font-weight:800;letter-spacing:-.025em}.panel-head p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:24px 26px 27px}.form-group{min-width:0;display:flex;flex-direction:column;gap:7px}.full{grid-column:1/-1}.hidden{display:none!important}
+label{display:block;font-size:14px;line-height:1.45;font-weight:700;color:#202124}label em{font-style:normal;font-size:12px;color:var(--muted);font-weight:400}
+input,select,textarea{font:inherit;color:var(--ink);width:100%;min-width:0;min-height:48px;border:1px solid #cdd2d8;background:#fff;border-radius:9px;padding:12px 13px;outline:none;transition:border-color .15s,box-shadow .15s}select{padding-right:30px;text-overflow:ellipsis}textarea{min-height:142px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:#927400;box-shadow:0 0 0 3px #f5d20440}input[type=email]:user-invalid:not(:focus){border-color:#c53333}input[type=email]:invalid:focus{border-color:#927400}
+.field-hint{font-size:12px;color:var(--muted);margin:0;grid-column:1/-1;line-height:1.5}.form-end{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 26px}.form-end p{margin:0;font-size:12px;color:var(--muted)}button{font:inherit;font-weight:800;color:#171717;background:var(--yellow);border:0;border-radius:10px;min-height:52px;padding:13px 22px;cursor:pointer;transition:background .15s;white-space:normal}button:hover:not(:disabled){background:#e6c200}button:disabled{opacity:.65;cursor:wait}button:focus-visible,a:focus-visible{outline:3px solid #977700;outline-offset:3px}
+footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:12px}footer .shell{display:flex;justify-content:space-between;gap:10px;padding-block:18px}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:20px}.sidebar{display:none}.hero::after{right:5%;width:40px}.hero .shell{padding-right:80px}.shell{padding-inline:20px}}
+@media(max-width:560px){.shell{padding-inline:14px}.brandbar .shell{min-height:61px;gap:10px}.brandbar img{width:128px;height:36px}.brand-label{font-size:9px;letter-spacing:.08em}.hero .shell{padding-block:25px 28px;padding-right:42px}.hero::after{right:-17px;width:34px;opacity:.9}h1{font-size:34px}.hero-sub{font-size:14px}.hero-en{font-size:12px}.layout{padding-block:16px 28px}.form-top{font-size:11px;align-items:flex-start}.form-top span:last-child{text-align:right}.panel{border-radius:13px}.panel-head{padding:17px 16px;gap:11px}.section-number{flex-basis:36px;height:36px;border-radius:9px}.panel h2{font-size:18px}.panel-head p{font-size:12px}.fields{grid-template-columns:minmax(0,1fr);gap:18px;padding:19px 16px 22px}label{font-size:14px}input,select,textarea{font-size:16px;min-height:50px;padding-block:12px}.form-end{flex-direction:column;align-items:stretch;padding:17px 16px;gap:13px}.form-end button{width:100%;min-height:54px}footer .shell{flex-direction:column;gap:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<script>
   function validateForm(event) {
     const email = document.getElementById("email").value;
     if (!email.includes("@") || !email.includes(".")) {
@@ -161,163 +125,136 @@
 </script>
 </head>
 <body>
-
-<header>
-  <img src="https://cdn11.bigcommerce.com/s-xyvbdchgxw/images/stencil/original/image-manager/logo-faneurope-ridim.jpg?t=1714721738" alt="Logo Azienda">
-</header>
-
-<div class="container">
-  <h2>Richiesta Assistenza / Help Desk</h2>
-  <form id="ticketForm">
-    <div class="form-group">
+<header class="brandbar"><div class="shell"><img alt="Logo Azienda" src="https://cdn11.bigcommerce.com/s-xyvbdchgxw/images/stencil/original/image-manager/logo-faneurope-ridim.jpg?t=1714721738"/><span class="brand-label">Customer care<br>FAN Europe Lighting</span></div></header>
+<div class="hero"><div class="shell"><div class="eyebrow">Customer support</div><h1>Richiesta assistenza</h1><p class="hero-sub">Compila il modulo per inviare la tua richiesta al nostro team.<span class="hero-en" lang="en">Help desk · Fill in the form to send your request to our team.</span></p></div></div>
+<div class="shell layout"><aside class="sidebar"><p class="side-title">Informazioni richieste</p><nav aria-label="Sezioni del modulo"><a href="#cliente"><span class="nav-num">01</span><span>Dati cliente<span class="nav-en" lang="en">Customer details</span></span></a><a href="#contatti"><span class="nav-num">02</span><span>Contatti<span class="nav-en" lang="en">Contact details</span></span></a><a href="#richiesta"><span class="nav-num">03</span><span>Richiesta<span class="nav-en" lang="en">Request details</span></span></a></nav><div class="side-note"><strong>Prima di inviare / Before sending</strong><p>Verifica i tuoi recapiti e descrivi la richiesta in modo preciso.</p><p lang="en">Check your contact details and describe your request clearly.</p></div></aside>
+<main><div class="form-top"><span>Help desk · Modulo di assistenza</span><span><span class="required-mark">*</span> Obbligatori / Required</span></div><form id="ticketForm">
+<section class="panel" id="cliente" aria-labelledby="cliente-title"><div class="panel-head"><span class="section-number" aria-hidden="true">01</span><div><h2 id="cliente-title">Dati cliente</h2><p>Customer details</p></div></div><div class="fields"><div class="form-group full">
 <label for="nome">
-  Nome azienda o Nome cliente privato<br>
-  <em style="font-size: 12px; color: #555;">Company name or Private customer name</em>
-	</label>
-      <input type="text" id="nome" name="nome" required>
-    </div>
-
-    <div class="form-group">
-      <label for="identificativo">
-  Inserire un identificativo tra: Partita IVA, Codice Cliente<br>
-  <em style="font-size: 12px; color: #555;">Enter an ID among: VAT Number or Customer Code</em>
-	</label>
-      <input type="text" id="identificativo" name="identificativo" required>
-    </div>
-
-    <div class="form-group">
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" required>
-    </div>
-
-    <div class="form-group">
-      <label for="nome">
-  Paese<br>
-  <em style="font-size: 12px; color: #555;">Country</em>
-	</label>
-      <select id="paese" name="paese" required>
-        <option value="">-- Seleziona Paese / Select Country--</option>
-        <option value="IT">IT - Italy</option>
-        <option value="FR">FR - France</option>
-        <option value="RO">RO - Romania</option>
-        <option value="ES">ES - Spain</option>
-        <option value="MT">MT - Malta</option>
-        <option value="EL">EL - Greece</option>
-        <option value="DE">DE - Germany</option>
-        <option value="CZ">CZ - Czech Republic</option>
-        <option value="PT">PT - Portugal</option>
-        <option value="HR">HR - Croatia</option>
-        <option value="GB">GB - United Kingdom</option>
-        <option value="SK">SK - Slovakia</option>
-        <option value="HU">HU - Hungary</option>
-        <option value="SI">SI - Slovenia</option>
-        <option value="SM">SM - San Marino</option>
-        <option value="LT">LT - Lithuania</option>
-        <option value="BE">BE - Belgium</option>
-        <option value="MD">MD - Moldova</option>
-        <option value="IE">IE - Ireland</option>
-        <option value="CY">CY - Cyprus</option>
-        <option value="LV">LV - Latvia</option>
-        <option value="PL">PL - Poland</option>
-        <option value="NL">NL - Netherlands</option>
-        <option value="AL">AL - Albania</option>
-        <option value="MU">MU - Mauritius</option>
-        <option value="CH">CH - Switzerland</option>
-        <option value="BG">BG - Bulgaria</option>
-        <option value="LB">LB - Lebanon</option>
-        <option value="ME">ME - Montenegro</option>
-        <option value="AD">AD - Andorra</option>
-        <option value="AT">AT - Austria</option>
-        <option value="CI">CI - Ivory Coast</option>
-        <option value="CM">CM - Cameroon</option>
-        <option value="JO">JO - Jordan</option>
-        <option value="MA">MA - Morocco</option>
-        <option value="MQ">MQ - Martinique</option>
-        <option value="IL">IL - Israel</option>
-        <option value="GI">GI - Gibraltar</option>
-        <option value="AE">AE - United Arab Emirates</option>
-        <option value="AM">AM - Armenia</option>
-        <option value="SG">SG - Singapore</option>
-        <option value="BO">BO - Bolivia</option>
-        <option value="EE">EE - Estonia</option>
-        <option value="FI">FI - Finland</option>
-        <option value="GA">GA - Gabon</option>
-        <option value="LY">LY - Libya</option>
-        <option value="BA">BA - Bosnia and Herzegovina</option>
-        <option value="QA">QA - Qatar</option>
-        <option value="RS">RS - Serbia</option>
-        <option value="AZ">AZ - Azerbaijan</option>
-        <option value="BF">BF - Burkina Faso</option>
-        <option value="LU">LU - Luxembourg</option>
-        <option value="NO">NO - Norway</option>
-        <option value="RU">RU - Russia</option>
-        <option value="XK">XK - Kosovo</option>
-        <option value="XZ">XZ - Unknown</option>
-        <option value="DK">DK - Denmark</option>
-        <option value="MC">MC - Monaco</option>
-        <option value="NC">NC - New Caledonia</option>
-        <option value="PA">PA - Panama</option>
-        <option value="SE">SE - Sweden</option>
-        <option value="TR">TR - Turkey</option>
-        <option value="OTHER">Other</option>
-      </select>
-    </div>
-	
-	<div class="form-group">
-      <label for="telefono">Telefono / Phone</label>
-      <input type="text" id="telefono" name="telefono" required>
-    </div>
-	
-
-    <div class="form-group">
-      <label for="nome">
-  Categoria<br>
-  <em style="font-size: 12px; color: #555;">Category</em>
-	</label>
-      <select id="categoria" name="categoria" required>
-        <option value="">-- Seleziona / Select --</option>
-        <option value="Ordini e spedizioni">Ordini e spedizioni / Orders and shipments</option>
-        <option value="Schede tecniche / certificazioni">Schede tecniche prodotto / Product specs</option>
-        <option value="Contabilità">Certificazioni prodotto / Product Certificates</option>
-        <option value="Pagamenti">Contabilità e Pagamenti / Accounting and Payments</option>
-        <option value="Prezzi e condizioni commerciali">Prezzi e condizioni commerciali / Prices and commercial terms</option>
-        <option value="Supporto portale e-commerce">Supporto portale e-commerce / E-Commerce support</option>
-        <option value="Supporto tecnico prodotto">Supporto tecnico su prodotto / Product technical support</option>
-      </select>
-    </div>
-
-
-	<div class="form-group hidden" id="numeroOrdineGroup">
-      <label for="numeroOrdine">Numero ordine / Order Number</label>
-      <input type="text" id="numeroOrdine" name="numeroOrdine">
-    </div>
-
-    <div class="form-group hidden" id="codiceProdottoGroup">
-      <label for="codiceProdotto">Codice prodotto / SKU</label>
-      <input type="text" id="codiceProdotto" name="codiceProdotto">
-    </div>
-
-
-    <div class="form-group">
-      <label for="nome">
-  Oggetto<br>
-  <em style="font-size: 12px; color: #555;">Subject</em>
-	</label>
-      <input type="text" id="oggetto" name="oggetto" required>
-    </div>
-
-    <div class="form-group">
-      <label for="nome">
-  Descrizione<br>
-  <em style="font-size: 12px; color: #555;">Content</em>
-	</label>
-      <textarea id="descrizione" name="descrizione" rows="5" required></textarea>
-    </div>
-
-
-    <button type="submit">Invia Richiesta / Send Request</button>
-  </form>
-</div>
-
+  Nome azienda o Nome cliente privato<span aria-hidden="true" class="required-mark"> *</span><br/>
+<em>Company name or Private customer name</em>
+</label>
+<input id="nome" name="nome" required="" type="text"/>
+</div><div class="form-group">
+<label for="identificativo">
+  Inserire un identificativo tra: Partita IVA, Codice Cliente<span aria-hidden="true" class="required-mark"> *</span><br/>
+<em>Enter an ID among: VAT Number or Customer Code</em>
+</label>
+<input id="identificativo" name="identificativo" required="" type="text"/>
+</div></div></section>
+<section class="panel" id="contatti" aria-labelledby="contatti-title"><div class="panel-head"><span class="section-number" aria-hidden="true">02</span><div><h2 id="contatti-title">Contatti</h2><p>Contact details</p></div></div><div class="fields"><div class="form-group">
+<label for="email">Email<span aria-hidden="true" class="required-mark"> *</span></label>
+<input id="email" inputmode="email" name="email" required="" type="email"/>
+</div><div class="form-group">
+<label for="paese">
+  Paese<span aria-hidden="true" class="required-mark"> *</span><br/>
+<em>Country</em>
+</label>
+<select id="paese" name="paese" required="">
+<option value="">-- Seleziona Paese / Select Country--</option>
+<option value="IT">IT - Italy</option>
+<option value="FR">FR - France</option>
+<option value="RO">RO - Romania</option>
+<option value="ES">ES - Spain</option>
+<option value="MT">MT - Malta</option>
+<option value="EL">EL - Greece</option>
+<option value="DE">DE - Germany</option>
+<option value="CZ">CZ - Czech Republic</option>
+<option value="PT">PT - Portugal</option>
+<option value="HR">HR - Croatia</option>
+<option value="GB">GB - United Kingdom</option>
+<option value="SK">SK - Slovakia</option>
+<option value="HU">HU - Hungary</option>
+<option value="SI">SI - Slovenia</option>
+<option value="SM">SM - San Marino</option>
+<option value="LT">LT - Lithuania</option>
+<option value="BE">BE - Belgium</option>
+<option value="MD">MD - Moldova</option>
+<option value="IE">IE - Ireland</option>
+<option value="CY">CY - Cyprus</option>
+<option value="LV">LV - Latvia</option>
+<option value="PL">PL - Poland</option>
+<option value="NL">NL - Netherlands</option>
+<option value="AL">AL - Albania</option>
+<option value="MU">MU - Mauritius</option>
+<option value="CH">CH - Switzerland</option>
+<option value="BG">BG - Bulgaria</option>
+<option value="LB">LB - Lebanon</option>
+<option value="ME">ME - Montenegro</option>
+<option value="AD">AD - Andorra</option>
+<option value="AT">AT - Austria</option>
+<option value="CI">CI - Ivory Coast</option>
+<option value="CM">CM - Cameroon</option>
+<option value="JO">JO - Jordan</option>
+<option value="MA">MA - Morocco</option>
+<option value="MQ">MQ - Martinique</option>
+<option value="IL">IL - Israel</option>
+<option value="GI">GI - Gibraltar</option>
+<option value="AE">AE - United Arab Emirates</option>
+<option value="AM">AM - Armenia</option>
+<option value="SG">SG - Singapore</option>
+<option value="BO">BO - Bolivia</option>
+<option value="EE">EE - Estonia</option>
+<option value="FI">FI - Finland</option>
+<option value="GA">GA - Gabon</option>
+<option value="LY">LY - Libya</option>
+<option value="BA">BA - Bosnia and Herzegovina</option>
+<option value="QA">QA - Qatar</option>
+<option value="RS">RS - Serbia</option>
+<option value="AZ">AZ - Azerbaijan</option>
+<option value="BF">BF - Burkina Faso</option>
+<option value="LU">LU - Luxembourg</option>
+<option value="NO">NO - Norway</option>
+<option value="RU">RU - Russia</option>
+<option value="XK">XK - Kosovo</option>
+<option value="XZ">XZ - Unknown</option>
+<option value="DK">DK - Denmark</option>
+<option value="MC">MC - Monaco</option>
+<option value="NC">NC - New Caledonia</option>
+<option value="PA">PA - Panama</option>
+<option value="SE">SE - Sweden</option>
+<option value="TR">TR - Turkey</option>
+<option value="OTHER">Other</option>
+</select>
+</div><div class="form-group">
+<label for="telefono">Telefono / Phone<span aria-hidden="true" class="required-mark"> *</span></label>
+<input id="telefono" inputmode="tel" name="telefono" required="" type="text"/>
+</div></div></section>
+<section class="panel" id="richiesta" aria-labelledby="richiesta-title"><div class="panel-head"><span class="section-number" aria-hidden="true">03</span><div><h2 id="richiesta-title">Dettagli della richiesta</h2><p>Request details</p></div></div><div class="fields"><div class="form-group full">
+<label for="categoria">
+  Categoria<span aria-hidden="true" class="required-mark"> *</span><br/>
+<em>Category</em>
+</label>
+<select id="categoria" name="categoria" required="">
+<option value="">-- Seleziona / Select --</option>
+<option value="Ordini e spedizioni">Ordini e spedizioni / Orders and shipments</option>
+<option value="Schede tecniche / certificazioni">Schede tecniche prodotto / Product specs</option>
+<option value="Contabilità">Certificazioni prodotto / Product Certificates</option>
+<option value="Pagamenti">Contabilità e Pagamenti / Accounting and Payments</option>
+<option value="Prezzi e condizioni commerciali">Prezzi e condizioni commerciali / Prices and commercial terms</option>
+<option value="Supporto portale e-commerce">Supporto portale e-commerce / E-Commerce support</option>
+<option value="Supporto tecnico prodotto">Supporto tecnico su prodotto / Product technical support</option>
+</select>
+</div><div class="form-group hidden full" id="numeroOrdineGroup">
+<label for="numeroOrdine">Numero ordine / Order Number<span aria-hidden="true" class="required-mark"> *</span></label>
+<input id="numeroOrdine" name="numeroOrdine" type="text"/>
+</div><div class="form-group hidden full" id="codiceProdottoGroup">
+<label for="codiceProdotto">Codice prodotto / SKU<span aria-hidden="true" class="required-mark"> *</span></label>
+<input id="codiceProdotto" name="codiceProdotto" type="text"/>
+</div><div class="form-group full">
+<label for="oggetto">
+  Oggetto<span aria-hidden="true" class="required-mark"> *</span><br/>
+<em>Subject</em>
+</label>
+<input id="oggetto" name="oggetto" required="" type="text"/>
+</div><div class="form-group full">
+<label for="descrizione">
+  Descrizione<span aria-hidden="true" class="required-mark"> *</span><br/>
+<em>Content</em>
+</label>
+<textarea id="descrizione" name="descrizione" required="" rows="5"></textarea>
+</div><p class="field-hint">Non inserire virgole o punti e virgola nei campi. / Please do not use commas or semicolons in the fields.</p></div></section>
+<div class="form-end"><p>Controlla i dati prima di inviare.<br><span lang="en">Check your details before submitting.</span></p><button type="submit">Invia Richiesta / Send Request</button></div></form></main></div>
+<footer><div class="shell"><strong>F.A.N. Europe Lighting srl</strong><span>Customer care · Help desk</span></div></footer>
 </body>
 </html>
